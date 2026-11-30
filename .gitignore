@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# ข้อมูลที่ดึงมา
+data/
+
+# ความลับ
+.env
+
+# warehouse
+*.duckdb

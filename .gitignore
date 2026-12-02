@@ -12,3 +12,8 @@ data/
 # warehouse
 *.duckdb
 warehouse/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/

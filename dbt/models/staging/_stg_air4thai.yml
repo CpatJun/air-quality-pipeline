@@ -1,0 +1,18 @@
+models:
+  - name: stg_air4thai
+    description: "ค่าคุณภาพอากาศรายชั่วโมง 1 แถวต่อสถานีต่อชั่วโมงที่วัด"
+    columns:
+      - name: reading_id
+        description: "station_id + ชั่วโมงที่วัด"
+        data_tests:
+          - unique
+          - not_null
+      - name: station_id
+        data_tests:
+          - not_null
+      - name: measured_at
+        description: "เวลาที่สถานีวัดค่า (ไม่ใช่เวลาที่เราดึง)"
+        data_tests:
+          - not_null
+      - name: pm25
+        description: "PM2.5 (µg/m³) ค่าติดลบจาก API ถูกแปลงเป็น NULL"

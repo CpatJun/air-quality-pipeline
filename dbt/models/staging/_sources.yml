@@ -1,0 +1,8 @@
+sources:
+  - name: bronze
+    description: "ไฟล์ JSON ดิบที่ ingest มาจาก API"
+    tables:
+      - name: air4thai
+        description: "ค่าคุณภาพอากาศล่าสุดของทุกสถานี จาก Air4Thai API"
+        meta:
+          external_location: "read_json_auto('../data/bronze/air4thai/**/*.json', filename = true)"

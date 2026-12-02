@@ -35,7 +35,9 @@ def fetch_weather(session: requests.Session, stations: list[dict]) -> list[dict]
         params = {
             "latitude": ",".join(s["lat"] for s in batch),
             "longitude": ",".join(s["long"] for s in batch),
-            "current": CURRENT_VARS,
+            "hourly": CURRENT_VARS,     # เดิมคือ "current"
+            "past_hours": 6,            # ย้อนหลัง 6 ชั่วโมง
+            "forecast_hours": 1,        # รวมชั่วโมงปัจจุบัน
             "timezone": "Asia/Bangkok",
         }
         response = session.get(URL, params=params, timeout=30)

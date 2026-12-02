@@ -1,0 +1,17 @@
+models:
+  - name: stg_open_meteo
+    description: "ข้อมูลอากาศรายชั่วโมง 1 แถวต่อสถานีต่อชั่วโมง"
+    columns:
+      - name: weather_id
+        data_tests:
+          - unique
+          - not_null
+      - name: station_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_air4thai')
+                field: station_id
+      - name: humidity_pct
+        description: "ความชื้นสัมพัทธ์ (%) ต้องอยู่ระหว่าง 0 ถึง 100"

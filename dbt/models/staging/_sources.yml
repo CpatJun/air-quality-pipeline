@@ -6,3 +6,7 @@ sources:
         description: "ค่าคุณภาพอากาศล่าสุดของทุกสถานี จาก Air4Thai API"
         meta:
           external_location: "read_json_auto('../data/bronze/air4thai/**/*.json', filename = true)"
+      - name: open_meteo
+        description: "ข้อมูลอากาศปัจจุบันที่พิกัดของแต่ละสถานี จาก Open-Meteo API"
+        meta:
+          external_location: "read_json_auto('../data/bronze/open_meteo/**/*.json', filename = true)"

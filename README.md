@@ -13,31 +13,7 @@ The whole stack runs locally and costs **nothing**: no paid cloud services.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph sources["Sources (REST APIs)"]
-        A["Air4Thai API<br/>PM2.5, PM10, O3, CO, NO2, SO2"]
-        O["Open-Meteo API<br/>temperature, humidity, rain, wind"]
-    end
-
-    subgraph airflow["Airflow (Docker) - every hour at :15"]
-        I1["ingest_air4thai"] --> I2["ingest_open_meteo"] --> D["dbt_build"]
-    end
-
-    subgraph warehouse["DuckDB warehouse"]
-        B[("Bronze<br/>raw JSON files<br/>partitioned by date/hour")]
-        S["Silver (dbt staging)<br/>stg_air4thai<br/>stg_open_meteo"]
-        G["Gold (dbt marts)<br/>fct_air_quality_hourly<br/>dim_station"]
-    end
-
-    A --> I1
-    O --> I2
-    I1 --> B
-    I2 --> B
-    B --> S --> G
-    D -.runs.-> S
-    G --> M["Metabase<br/>(optional BI layer)"]
-```
+![Architecture](images/architecture.png)
 
 | Layer | What it holds |
 |---|---|

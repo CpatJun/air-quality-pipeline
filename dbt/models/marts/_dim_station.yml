@@ -1,0 +1,14 @@
+models:
+  - name: dim_station
+    description: "ข้อมูลสถานีตรวจวัดคุณภาพอากาศ 1 แถวต่อสถานี (ค่าล่าสุด)"
+    columns:
+      - name: station_id
+        data_tests:
+          - unique
+          - not_null
+      - name: latitude
+        data_tests:
+          - not_null
+      - name: longitude
+        data_tests:
+          - not_null

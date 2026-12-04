@@ -6,6 +6,12 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: station_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_station')
+                field: station_id
       - name: is_stale
         description: "true ถ้าค่าล่าสุดของสถานีนี้เก่ากว่าค่าล่าสุดของทุกสถานีเกิน 3 ชั่วโมง"
         data_tests:

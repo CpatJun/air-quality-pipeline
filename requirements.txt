@@ -3,3 +3,4 @@ truststore
 duckdb
 dbt-core==1.12.7
 dbt-duckdb==1.11.1
+pytest

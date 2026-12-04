@@ -1,0 +1,14 @@
+services:
+  airflow:
+    build: .
+    container_name: aq-airflow
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      TZ: "Asia/Bangkok"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - .:/opt/project

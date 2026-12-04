@@ -1,0 +1,2 @@
+# certificate ต้องใช้ LF เสมอ เพราะถูกติดตั้งใน container Linux
+*.crt text eol=lf
